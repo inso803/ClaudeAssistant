@@ -1,7 +1,8 @@
-# 排程任務 prompt 草稿：Discord 未讀回報（07:10／19:00）
+# 排程任務 prompt 備份：Discord 未讀回報（07:10／19:10）
 
-- 狀態：草稿，等 `.github/workflows/discord-report.yml` push 上去、測過 bot 發送後才建立排程任務
-- 預計時間：每天 07:10 和 19:00（`CRON_TZ=Asia/Taipei 10 7 * * *` 和 `0 19 * * *`；07:10 是為了避開 07:00 的待辦同步，兩個任務會搶同一個瀏覽器）
+- 排程任務 ID：`trig_01KzPh5GbrRM2p2HpWyMm8Pa`（2026-11-23 建立）
+- 時間：每天 07:10 和 19:10（`CRON_TZ=Asia/Taipei 10 7,19 * * *`；07:10 是為了避開 07:00 的待辦同步，兩個任務會搶同一個瀏覽器）
+- 線上版 prompt 比這份多了：群組清單的備份（讀不到檔案時用）、GitHub Run workflow 按鈕的具體點法；以 update_trigger 裡的版本為準
 - 需要這台電腦（Claude 桌面版開著），並連接資料夾 `C:\Users\USER\OneDrive\Desktop\Claude_Inso`
 - 改 prompt 時：請 Claude 用 update_trigger 更新，並同步改這份檔案
 
@@ -24,7 +25,7 @@
    - 沒有 ✅ → 上一份回報裡「有人找你」的項目和還沒按數字的行程建議，這次要再列一次，標成「⏳ 還沒處理（前一次回報）」。
    - 有 ✅ → 全部視為處理完，不再提。
 2. **讀未讀**：開 Discord，點右上角「收件匣」，在「未讀訊息」分頁和「提及」分頁用 javascript 讀出內容（必要時捲動面板）。畫面太窄就先 resize_window 1400x900，做完 resize_window preset "desktop" 還原。
-   - 2026-11-26 以前：處理所有未讀；之後：只看過去 24 小時的訊息（19:00 那次看 07:10 之後的）。
+   - 2026-11-26 以前：處理所有未讀；之後：只看過去 24 小時的訊息（19:10 那次看當天 07:10 之後的）。
 3. **依群組等級篩選**：
    - 不用看：略過。
    - 追蹤進度：摘要在討論什麼、有什麼決定、有沒有人找使用者。
@@ -55,7 +56,7 @@
    <一句鼓勵>
    ```
    沒有任何新東西時，回報「今天 Discord 很安靜，沒有需要你處理的事」，但「⏳ 還沒處理」照樣要列。
-6. **發送**：用內建瀏覽器開 https://github.com/inso803/ClaudeAssistant/actions/workflows/discord-report.yml ，點「Run workflow」，在 message 欄位用 form_input 填入回報（換行一律寫成字面上的 `\n`），07:10 那次勾選 reply_to_brief，19:00 那次不勾，按綠色的 Run workflow。等 20～40 秒，用 javascript 或 get_page_text 確認最新一次 run 成功。GitHub 沒登入或失敗的話，不要改用其他方式發，直接在回報裡說明。
+6. **發送**：用內建瀏覽器開 https://github.com/inso803/ClaudeAssistant/actions/workflows/discord-report.yml ，點「Run workflow」，在 message 欄位用 form_input 填入回報（換行一律寫成字面上的 `\n`），07:10 那次勾選 reply_to_brief，19:10 那次不勾，按綠色的 Run workflow。等 20～40 秒，用 javascript 或 get_page_text 確認最新一次 run 成功。GitHub 沒登入或失敗的話，不要改用其他方式發，直接在回報裡說明。
 7. 除了在 inso803 讀訊息、以及步驟 1 建立日曆行程之外，不做其他任何動作。
 
 ## 回報（這次排程執行的摘要）
