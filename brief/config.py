@@ -32,3 +32,8 @@ COOL_CALENDAR_FEED_URL = os.environ.get("COOL_CALENDAR_FEED_URL", "").strip()
 # 沿用舊版晨報的 Discord bot 與頻道（channel 預設 1547445470555807794）
 DISCORD_BOT_TOKEN = legacy_config.DISCORD_BOT_TOKEN
 DISCORD_CHANNEL_ID = legacy_config.DISCORD_MORNING_BRIEF_CHANNEL_ID
+
+# to-do-list → Google 日曆（brief/todo_sync.py）：用 Groq 解析訊息和修正標題。
+# 頻道 ID 寫死在 todo_sync.py（鐵律：只在 inso803 動作）
+GROQ_API_KEY = legacy_config.GROQ_API_KEY
+GROQ_MODEL = legacy_config.GROQ_MODEL
