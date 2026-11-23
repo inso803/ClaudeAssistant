@@ -1,7 +1,8 @@
-# 排程任務 prompt 備份：Discord 未讀回報（07:10／19:10）
+# 排程任務 prompt 備份：Discord 未讀回報（07:10 起每 2 小時）
 
 - 排程任務 ID：`trig_01KzPh5GbrRM2p2HpWyMm8Pa`（2026-11-23 建立）
-- 時間：每天 07:10 和 19:10（`CRON_TZ=Asia/Taipei 10 7,19 * * *`；07:10 是為了避開 07:00 的待辦同步，兩個任務會搶同一個瀏覽器）
+- 時間：每天 07:10 起每 2 小時一次，到 23:10（`CRON_TZ=Asia/Taipei 10 7-23/2 * * *`）。電腦沒開那次就跳過，下次從上一份回報之後接著報；沒新東西就不發；「⏳ 還沒處理」只在當天第一份回報列、第一份回報接在晨報底下
+- 2026-11-23 起改成每 2 小時（原本 07:10、19:10），以 update_trigger 裡的線上版 prompt 為準，下面是舊版內容
 - 線上版 prompt 比這份多了：群組清單的備份（讀不到檔案時用）、GitHub Run workflow 按鈕的具體點法；以 update_trigger 裡的版本為準
 - 需要這台電腦（Claude 桌面版開著），並連接資料夾 `C:\Users\USER\OneDrive\Desktop\Claude_Inso`
 - 改 prompt 時：請 Claude 用 update_trigger 更新，並同步改這份檔案
