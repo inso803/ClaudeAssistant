@@ -1,0 +1,35 @@
+name: To-do Sync
+
+# 每天把 Discord inso803 #to-do-list 的新訊息寫進 Google 主日曆，並修正日曆上格式不符的標題
+# （python -m brief.todo_sync）。排在晨報（06:30）之前，晨報就讀得到剛加的行程。
+# 鐵律：bot 只會在 inso803 的 #to-do-list 按 ✅／❓、在 inso803 的 #morning-briefing 發摘要（頻道 ID 寫死在程式裡）。
+
+on:
+  schedule:
+    # 22:20 UTC = 06:20 台北時間
+    - cron: "20 22 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Sync to-do-list to Google Calendar
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python -m brief.todo_sync
