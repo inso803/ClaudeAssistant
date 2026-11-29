@@ -1,8 +1,8 @@
 name: Daily Brief
 
 # v1.0.0 日曆提醒晨報：讀 Google 日曆 + NTU COOL iCal feed + Open-Meteo 天氣，
-# 用規則算出今天行程與死線提醒，直接傳一則（或多則）文字訊息到 Discord。不呼叫任何 LLM、
-# 不寫回 repo。
+# 用規則算出今天行程與死線提醒，直接傳一則（或多則）文字訊息到 Discord。不呼叫任何 LLM。
+# 唯一寫回 repo 的是 Claude 用量歷史 data/claude_usage_history.json（保留 90 天）。
 # 注意：schedule / workflow_dispatch 只看預設分支（main）上的 workflow 檔。
 
 on:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   brief:
@@ -33,4 +33,17 @@ jobs:
           GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
           COOL_CALENDAR_FEED_URL: ${{ secrets.COOL_CALENDAR_FEED_URL }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          CLAUDE_SESSION_KEY: ${{ secrets.CLAUDE_SESSION_KEY }}
+          CLAUDE_RENEWAL_DATE: ${{ secrets.CLAUDE_RENEWAL_DATE }}
         run: python -m brief.main
+
+      - name: Commit Claude usage history
+        # 晨報已經發出去了，這步失敗也不影響
+        continue-on-error: true
+        run: |
+          git config user.name "morning-report-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/claude_usage_history.json 2>/dev/null || exit 0
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "chore: record Claude usage"
+          git pull --rebase && git push

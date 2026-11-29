@@ -4,6 +4,17 @@
 版本號是這次health check時，依照 README 裡原本的「ver1 / ver2 / 第三輪 / 第四輪」回推補上的，
 之後每完成一個階段，就在最上面加一段新的（日期由新到舊排列）。
 
+## [Unreleased] - 2026-11-29（Claude 用量監督）
+
+### Added
+- `brief/claude_usage.py`：用 claude.ai 非官方端點（curl_cffi 模擬 Chrome）讀 5 小時／本週用量
+  - 晨報多一句「Claude 用量：5 小時剩 X%（HH:MM 刷新）・本週剩 Y%（MM/DD HH:MM 刷新）」（台北時間）
+  - 失敗時改成「Claude 用量讀取失敗（401 → 請更新 sessionKey／403 → 可能被 Cloudflare 擋）」，不影響晨報。
+    claude.ai 對失效 sessionKey 回的是 403 + JSON，所以依回應內容判斷，HTML 驗證頁才算 Cloudflare
+  - 每次抓取記到 `data/claude_usage_history.json`（保留 90 天），daily-brief workflow 會 commit 回 repo
+  - 週一另外發一則週趨勢摘要；續訂日前 3 天內提醒（資料來源可插拔，目前只有 `CLAUDE_RENEWAL_DATE`）
+- `.github/workflows/claude-usage-test.yml`：手動測試雲端抓不抓得到
+
 ## [Unreleased] - 2026-11-23（Discord #to-do-list → Google 日曆）
 
 想到行程就打在 Discord `#to-do-list`，每天早上自動整理進 Google 主日曆，晨報就能讀到。
