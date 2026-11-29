@@ -402,7 +402,13 @@ def main(argv: list[str] | None = None) -> int:
     print(report.line)
     if report.renewal_reminder:
         print(report.renewal_reminder)
-    return 1 if "讀取失敗" in report.line else 0
+    if "讀取失敗" in report.line:
+        if os.environ.get("GITHUB_ACTIONS"):  # 變成 Actions 摘要頁的紅色註記（不含任何密鑰）
+            print(f"::error title=Claude usage::{report.line}")
+        return 1
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::notice title=Claude usage::{report.line}")
+    return 0
 
 
 if __name__ == "__main__":
