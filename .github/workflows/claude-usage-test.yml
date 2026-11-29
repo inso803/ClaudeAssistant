@@ -3,7 +3,7 @@ name: Claude Usage Test
 # 手動測試：GitHub Actions 的機器抓不抓得到 claude.ai 用量（會不會被 Cloudflare 擋）。
 # 只印晨報那一句，不記歷史、不發 Discord。失敗時這個 job 會變紅。
 # 注意：workflow_dispatch 按鈕只會出現在 main 上有的 workflow；合併前可以 push 到
-# feature/claude-usage 觸發。
+# feature/claude-usage 觸發（改這支檔案或 brief/claude_usage.py 才會觸發）。
 
 on:
   workflow_dispatch: {}
