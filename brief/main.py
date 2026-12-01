@@ -12,7 +12,7 @@ import argparse
 import sys
 from datetime import date, datetime
 
-from . import config
+from . import claude_usage, config
 from .classify import Event
 from .compose import compose, split_message
 from .send import brief_already_sent, send_messages
@@ -21,7 +21,8 @@ from .sources import weather as weather_source
 from .weather import summarize
 
 
-def build_message(today: date) -> str:
+def build_message(today: date, record_usage: bool = True) -> tuple[str, str | None]:
+    """回傳 (晨報本文, Claude 用量週報或 None)。週報只有週一有，另外發一則。"""
     events: list[Event] = []
     warnings: list[str] = []
     for label, fetch in (("Google 日曆", google_calendar.fetch_events), ("NTU COOL", cool_feed.fetch_events)):
@@ -37,7 +38,10 @@ def build_message(today: date) -> str:
         print(f"[main] 天氣讀取失敗：{type(exc).__name__}: {exc}", file=sys.stderr)
         weather = None
 
-    return compose(today, events, weather, warnings)
+    usage = claude_usage.build_report(today, record=record_usage)  # 內部吞掉所有錯誤
+    extra = [f"🤖 {usage.line}"] + ([usage.renewal_reminder] if usage.renewal_reminder else [])
+
+    return compose(today, events, weather, warnings, extra), usage.weekly_summary
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -53,12 +57,13 @@ def main(argv: list[str] | None = None) -> int:
 
     today = args.date or datetime.now(config.TZ).date()
 
-    # 先檢查再組訊息：重複觸發時連日曆／天氣都不用抓
+    # 先檢查再組訊息：重複觸發時連日曆／天氣／Claude 用量都不用抓（也不會重複記用量歷史）
     if not args.dry_run and not args.force and brief_already_sent(today):
         print(f"[main] {today} 的晨報已經發過，這次跳過。")
         return 0
 
-    chunks = split_message(build_message(today))
+    text, weekly = build_message(today, record_usage=not args.dry_run)
+    chunks = split_message(text) + ([weekly] if weekly else [])
 
     if args.dry_run:
         for i, chunk in enumerate(chunks, 1):

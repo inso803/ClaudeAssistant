@@ -83,6 +83,8 @@ tests/                        pytest：classify / rules / compose / 天氣建議
 | `GOOGLE_CALENDAR_ID` | 要讀的 Google 日曆 ID（已共用給服務帳戶） |
 | `COOL_CALENDAR_FEED_URL` | NTU COOL 行事曆訂閱網址（含私人 token） |
 | `DISCORD_BOT_TOKEN` | 沿用舊版的 Discord bot |
+| `CLAUDE_SESSION_KEY` | claude.ai 的 sessionKey cookie（Claude 用量監督；過期要重貼） |
+| `CLAUDE_RENEWAL_DATE` | （選填）Claude 方案續訂日 `YYYY-MM-DD`，前 3 天內晨報會提醒 |
 
 頻道 ID 預設 `1547445470555807794`（`morning_report/config.py`），可用
 `DISCORD_MORNING_BRIEF_CHANNEL_ID` 覆蓋。

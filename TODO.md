@@ -3,6 +3,14 @@
 還沒做的事。之後建議整批搬進 GitHub Issues（一個項目一個 Issue），這份檔案先當作過渡期的暫存清單。
 完成的項目請直接刪除這一行，不用留 ✅ 記錄——「做完了什麼」屬於 [CHANGELOG.md](CHANGELOG.md) 的事。
 
+## Claude 用量監督（2026-11-29）
+
+- [ ] 用 DevTools 找出 claude.ai 的續訂／到期日端點，實作在 `brief/claude_usage.py` 的
+      `RENEWAL_SOURCES`（/organizations 沒有日期欄位）；在那之前可以先設 `CLAUDE_RENEWAL_DATE`
+- [ ] 確認 GitHub Actions 抓不抓得到（跑 Claude Usage Test workflow）；被 Cloudflare 擋就改用
+      Windows 工作排程器
+- [ ] 一天只抓一次的話週報的「每天用量」很粗；考慮一天多抓幾次
+
 ## Discord #to-do-list → Google 日曆（2026-11-23）
 
 - [ ] 決定 GitHub Actions 版本要留還是刪（`brief/todo_parse.py`、`brief/todo_sync.py`、

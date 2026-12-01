@@ -48,6 +48,7 @@ def compose(
     events: list[Event],
     weather: WeatherSummary | None,
     warnings: list[str] | None = None,
+    extra_lines: list[str] | None = None,
 ) -> str:
     blocks: list[list[str]] = [[f"☀️ {fmt_day(today)}早安"]]
 
@@ -55,6 +56,9 @@ def compose(
         blocks.append([f"⚠️ {w}" for w in warnings])
 
     blocks.append(_weather_block(weather))
+
+    if extra_lines:  # 例如 Claude 用量那一句、續訂提醒
+        blocks.append(list(extra_lines))
 
     today_lines = [_today_line(e) for e in todays_events(events, today)]
     blocks.append(["📅 今天"] + (today_lines or ["・今天沒有排程"]))
